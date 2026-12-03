@@ -160,6 +160,55 @@ describe("login", () => {
   });
 });
 
+describe("bootstrap admin (ADMIN_EMAILS)", () => {
+  it("signup with a bootstrap email creates no candidate or church profile", async () => {
+    const c = new Client();
+    const r = await c.call(signup, { body: { email: "boss@fitforministry.com", password: PW, name: "Boss", role: "candidate", acceptTerms: true } });
+    expect(r.status).toBe(201);
+    const u = await db().user.findUniqueOrThrow({ where: { email: "boss@fitforministry.com" } });
+    expect(u.role).toBe("candidate"); // promotion happens at verification, not signup
+    expect(await db().candidate.count({ where: { userId: u.id } })).toBe(0);
+    expect(await db().church.count({ where: { userId: u.id } })).toBe(0);
+    // Terms and privacy consents are still recorded for the admin account.
+    expect(await db().consent.count({ where: { userId: u.id } })).toBe(2);
+    // The verification email for an admin account does not promise a trial.
+    const mail = outbox.find((m) => m.to === "boss@fitforministry.com")!;
+    expect(mail.text).not.toContain("free trial begins");
+    expect(mail.text).toContain("admin account");
+  });
+
+  it("verification promotes a bootstrap email to admin and starts no trial", async () => {
+    const c = new Client();
+    await c.call(signup, { body: { email: "boss@fitforministry.com", password: PW, name: "Boss", role: "church", acceptTerms: true } });
+    expect((await c.call(verify, { body: { token: tokenFrom("boss@fitforministry.com", "verify-email") } })).status).toBe(200);
+    const u = await db().user.findUniqueOrThrow({ where: { email: "boss@fitforministry.com" } });
+    expect(u.role).toBe("admin");
+    expect(u.trialStartDate).toBeNull();
+    expect(u.trialEndDate).toBeNull();
+    expect(u.subscriptionStatus).toBe("none");
+    expect(await db().candidate.count({ where: { userId: u.id } })).toBe(0);
+    expect(await db().church.count({ where: { userId: u.id } })).toBe(0);
+    expect(outbox.some((m) => m.tag === "welcome")).toBe(false);
+  });
+
+  it("a non-bootstrap signup still creates exactly one profile of the chosen kind", async () => {
+    const c = new Client();
+    await c.call(signup, { body: { email: "church@x.com", password: PW, name: "C", role: "church", acceptTerms: true } });
+    const u = await db().user.findUniqueOrThrow({ where: { email: "church@x.com" } });
+    expect(await db().church.count({ where: { userId: u.id } })).toBe(1);
+    expect(await db().candidate.count({ where: { userId: u.id } })).toBe(0);
+  });
+
+  it("login re-promotes a bootstrap email whose role was reset", async () => {
+    await signupAndVerify("boss@fitforministry.com");
+    await db().user.update({ where: { email: "boss@fitforministry.com" }, data: { role: "candidate" } });
+    const c = new Client();
+    expect((await c.call(login, { body: { email: "boss@fitforministry.com", password: PW } })).status).toBe(200);
+    const u = await db().user.findUniqueOrThrow({ where: { email: "boss@fitforministry.com" } });
+    expect(u.role).toBe("admin");
+  });
+});
+
 describe("sessions", () => {
   it("logout-all revokes every outstanding cookie via sessionVersion", async () => {
     const phone = await signupAndVerify("a@x.com");

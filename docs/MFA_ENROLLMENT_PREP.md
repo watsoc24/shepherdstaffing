@@ -18,6 +18,21 @@ ask you for the secret or a code in chat.
   in this workspace. They are shown on the enrollment screen only, and the site
   stores the secret encrypted and the backup codes only as hashes.
 
+## First, the admin account itself
+
+Your admin login is the hello@fitforministry.com account, and it is not tied
+to a candidate or church profile. To create it:
+
+1. Sign up on the live site with hello@fitforministry.com. The form asks you
+   to pick candidate or church; for this address the choice does not matter.
+   No candidate or church profile is created for it, and no trial is started.
+2. Open the confirmation email sent to that address and confirm it. On
+   confirmation the account is promoted to admin automatically.
+
+This works once hello@fitforministry.com is listed in the site's ADMIN_EMAILS
+setting, which is a separate setup step from this build. Once the account
+exists and is confirmed, continue with the enrollment steps below.
+
 ## What you will see, step by step
 
 1. Sign in on the live site with your admin email and password, as usual.

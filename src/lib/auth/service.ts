@@ -69,12 +69,17 @@ export async function signup(input: {
     if ((e as { code?: string }).code === "P2002") return; // raced with another signup
     throw e;
   }
-  if (input.role === "candidate") await candidates.createForUser(user.id, input.name);
-  else await churches.createForUser(user.id, input.name);
+  // A bootstrap admin (ADMIN_EMAILS) is a pure admin account: it is promoted
+  // at verification/login and must not carry a candidate or church profile.
+  const bootstrap = isBootstrapAdmin(input.email);
+  if (!bootstrap) {
+    if (input.role === "candidate") await candidates.createForUser(user.id, input.name);
+    else await churches.createForUser(user.id, input.name);
+  }
   await consents.record(user.id, "terms", TERMS_VERSION, input.ip);
   await consents.record(user.id, "privacy", PRIVACY_VERSION, input.ip);
-  await audit("auth.signup", { actorUserId: user.id, targetType: "User", targetId: user.id, ip: input.ip, meta: { role: input.role } });
-  await sendEmail(verificationEmail(user.email, user.name, v.token));
+  await audit("auth.signup", { actorUserId: user.id, targetType: "User", targetId: user.id, ip: input.ip, meta: { role: input.role, ...(bootstrap ? { bootstrapAdmin: true } : {}) } });
+  await sendEmail(verificationEmail(user.email, user.name, v.token, { admin: bootstrap }));
 }
 
 export async function resendVerification(email: string) {
@@ -82,7 +87,7 @@ export async function resendVerification(email: string) {
   if (!user || user.emailVerified || user.deletedAt) return;
   const v = newVerifyToken();
   await users.setVerifyToken(user.id, v.hash, v.expires);
-  await sendEmail(verificationEmail(user.email, user.name, v.token));
+  await sendEmail(verificationEmail(user.email, user.name, v.token, { admin: isBootstrapAdmin(user.email) }));
 }
 
 // ─────────────────────────── Verification ───────────────────────────
@@ -92,16 +97,19 @@ const isBootstrapAdmin = (email: string) => env().adminEmails.includes(email.toL
 /**
  * Verifies the email (single-use hashed token) and starts the 7-day trial at
  * this moment, not at signup (defect #4). Re-verification after an email
- * change never restarts the trial.
+ * change never restarts the trial. Bootstrap admins (ADMIN_EMAILS) are
+ * promoted to admin here instead, and never start a trial.
  */
 export async function verifyEmail(token: string, ip: string, res: NextApiResponse) {
   const user = await users.findByVerifyTokenHash(sha256(token));
   if (!user || !user.verifyTokenExpires || user.verifyTokenExpires < new Date() || user.deletedAt) {
     throw badRequest("This verification link is invalid or has expired. Request a new one from the sign-in page.");
   }
-  const startTrial = !user.trialStartDate && user.subscriptionStatus === "none";
-  const trial = startTrial ? trialWindow() : null;
   const makeAdmin = isBootstrapAdmin(user.email) && user.role !== "admin";
+  // Bootstrap admins (and anyone already an admin) never start a trial: an
+  // admin account is not a trial user, and its status stays "none".
+  const startTrial = !makeAdmin && !isBootstrapAdmin(user.email) && user.role !== "admin" && !user.trialStartDate && user.subscriptionStatus === "none";
+  const trial = startTrial ? trialWindow() : null;
   const updated = await users.markVerified(user.id, trial, makeAdmin);
   await invalidateEntitlements(user.id);
   await audit("auth.verify", { actorUserId: user.id, targetType: "User", targetId: user.id, ip });

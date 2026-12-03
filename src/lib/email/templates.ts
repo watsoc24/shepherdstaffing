@@ -29,17 +29,17 @@ function render(p: Parts): Email {
     app,
     ...(p.unsubscribeUrl ? ["", `Unsubscribe: ${p.unsubscribeUrl}`] : []),
   ];
-  const html = `<!doctype html><html><body style="margin:0;background:#faf7f2;font-family:Helvetica,Arial,sans-serif;color:#0c0a09">
+  const html = `<!doctype html><html><body style="margin:0;background:#faf7f2;font-family:Helvetica,Arial,sans-serif;color:#211D19">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #e2d9cb;border-radius:10px">
-<tr><td style="padding:20px 24px;background:#0c0a09;border-radius:10px 10px 0 0;color:#faf7f2;font-family:Georgia,serif;font-size:22px">${esc(BRAND)}</td></tr>
+<table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #E0D5C3;border-radius:10px">
+<tr><td style="padding:20px 24px;background:#211D19;border-radius:10px 10px 0 0;color:#faf7f2;font-family:Georgia,serif;font-size:22px">${esc(BRAND)}</td></tr>
 <tr><td style="padding:24px;font-size:16px;line-height:1.6">
 <p>${esc(p.greeting)}</p>
 ${p.paragraphs.map((x) => `<p>${esc(x)}</p>`).join("\n")}
-${p.cta ? `<p style="margin:24px 0"><a href="${esc(p.cta.url)}" style="background:#5b21b6;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">${esc(p.cta.label)}</a></p><p style="font-size:13px;color:#57534e">Or paste this link into your browser:<br>${esc(p.cta.url)}</p>` : ""}
+${p.cta ? `<p style="margin:24px 0"><a href="${esc(p.cta.url)}" style="background:#5E1F27;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">${esc(p.cta.label)}</a></p><p style="font-size:13px;color:#57534e">Or paste this link into your browser:<br>${esc(p.cta.url)}</p>` : ""}
 ${p.footerNote ? `<p style="font-size:13px;color:#57534e">${esc(p.footerNote)}</p>` : ""}
 </td></tr>
-<tr><td style="padding:16px 24px;font-size:12px;color:#57534e;border-top:1px solid #e2d9cb">${esc(BRAND)} · <a href="${esc(app)}" style="color:#5b21b6">${esc(app.replace(/^https?:\/\//, ""))}</a>${p.unsubscribeUrl ? ` · <a href="${esc(p.unsubscribeUrl)}" style="color:#5b21b6">Unsubscribe</a>` : ""}</td></tr>
+<tr><td style="padding:16px 24px;font-size:12px;color:#57534e;border-top:1px solid #E0D5C3">${esc(BRAND)} · <a href="${esc(app)}" style="color:#5E1F27">${esc(app.replace(/^https?:\/\//, ""))}</a>${p.unsubscribeUrl ? ` · <a href="${esc(p.unsubscribeUrl)}" style="color:#5E1F27">Unsubscribe</a>` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
   return { to: p.to, subject: p.subject, tag: p.tag, text: textLines.join("\n"), html };
 }
@@ -47,14 +47,16 @@ ${p.footerNote ? `<p style="font-size:13px;color:#57534e">${esc(p.footerNote)}</
 const url = (path: string) => `${env().NEXT_PUBLIC_APP_URL}${path}`;
 const first = (name: string) => name.trim().split(/\s+/)[0] || "there";
 
-export const verificationEmail = (to: string, name: string, token: string) =>
+export const verificationEmail = (to: string, name: string, token: string, opts?: { admin?: boolean }) =>
   render({
     to,
     tag: "verification",
     subject: `Confirm your email for ${BRAND}`,
     greeting: `Hi ${first(name)},`,
     paragraphs: [
-      "Please confirm your email address. Your 7-day free trial begins as soon as you do — no credit card needed.",
+      opts?.admin
+        ? "Please confirm your email address to finish setting up your admin account."
+        : "Please confirm your email address. Your 7-day free trial begins as soon as you do — no credit card needed.",
     ],
     cta: { label: "Confirm my email", url: url(`/verify-email?token=${encodeURIComponent(token)}`) },
     footerNote: "This link expires in 24 hours. If you didn't create an account, you can ignore this email.",
