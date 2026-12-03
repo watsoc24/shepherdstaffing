@@ -11,6 +11,9 @@ export default api({
     const { email, password } = parseBody(req, z.object({ email: emailField, password: z.string().min(1).max(200) }));
     await limit("login", `email:${email}`);
     const user = await login(email, password, ip, res);
-    res.json({ user: publicUser(user), entitlements: await getEntitlements(user.id) });
+    // A fresh admin session is never MFA verified: the client sends admins to
+    // /auth/mfa (enrollment if not set up, challenge if it is) before /admin.
+    const mfaRequired = user.role === "admin";
+    res.json({ user: publicUser(user), entitlements: await getEntitlements(user.id), mfaRequired });
   },
 });

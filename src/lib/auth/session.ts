@@ -6,7 +6,9 @@ import type { Role } from "../../generated/prisma/client";
 
 /**
  * Session cookie: HS256-signed JWT carrying ONLY userId, role and
- * sessionVersion (defect #3: no entitlements in the token). 7-day sliding
+ * sessionVersion (defect #3: no entitlements in the token), plus, on admin
+ * sessions only, an `mfa` flag recording whether this session has passed the
+ * two-factor challenge. 7-day sliding
  * expiry; bumping User.sessionVersion revokes every outstanding cookie.
  */
 export const SESSION_DAYS = 7;
@@ -20,10 +22,19 @@ export interface SessionClaims {
   role: Role;
   sv: number;
   iat: number;
+  /**
+   * Admin two-factor state for THIS session only: true once the admin has
+   * passed the TOTP challenge (or just confirmed enrollment) on this session.
+   * Only present on admin sessions; a password login always starts false, so
+   * every fresh admin session must complete the challenge before /admin opens.
+   */
+  mfaVerified: boolean;
 }
 
-export async function signSession(userId: string, role: Role, sessionVersion: number) {
-  return new SignJWT({ role, sv: sessionVersion })
+export async function signSession(userId: string, role: Role, sessionVersion: number, opts: { mfaVerified?: boolean } = {}) {
+  const payload: Record<string, unknown> = { role, sv: sessionVersion };
+  if (role === "admin") payload.mfa = opts.mfaVerified === true;
+  return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(userId)
     .setIssuedAt()
@@ -36,7 +47,13 @@ export async function readSession(token: string | undefined): Promise<SessionCla
   try {
     const { payload } = await jwtVerify(token, secret(), { algorithms: ["HS256"] });
     if (typeof payload.sub !== "string" || typeof payload.sv !== "number" || typeof payload.role !== "string") return null;
-    return { userId: payload.sub, role: payload.role as Role, sv: payload.sv, iat: (payload.iat ?? 0) * 1000 };
+    return {
+      userId: payload.sub,
+      role: payload.role as Role,
+      sv: payload.sv,
+      iat: (payload.iat ?? 0) * 1000,
+      mfaVerified: payload.mfa === true,
+    };
   } catch {
     return null;
   }
@@ -50,8 +67,8 @@ function appendCookie(res: Res, cookie: string) {
   res.setHeader("Set-Cookie", [...list.filter((c) => !c.startsWith(`${cookieName()}=`)), cookie]);
 }
 
-export async function setSessionCookie(res: Res, userId: string, role: Role, sessionVersion: number) {
-  const token = await signSession(userId, role, sessionVersion);
+export async function setSessionCookie(res: Res, userId: string, role: Role, sessionVersion: number, opts: { mfaVerified?: boolean } = {}) {
+  const token = await signSession(userId, role, sessionVersion, opts);
   const attrs = [
     `${cookieName()}=${token}`,
     "Path=/",

@@ -4,11 +4,14 @@ import { users } from "../db";
 import { forbidden, unauthorized } from "../api/errors";
 import { getEntitlements, type Capability, type Entitlements } from "../billing/entitlements";
 import { cookieName, getCookie, readSession, setSessionCookie, shouldRefresh } from "./session";
+import { mfaRequirement } from "./mfa";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 export interface AuthContext {
   user: User;
   entitlements: Entitlements;
+  /** Whether THIS session has passed the admin two-factor challenge. */
+  mfaVerified: boolean;
 }
 
 /**
@@ -21,8 +24,10 @@ export async function getAuth(req: NextApiRequest | IncomingMessage, res?: NextA
   if (!claims) return null;
   const user = await users.findById(claims.userId);
   if (!user || user.sessionVersion !== claims.sv || user.deactivatedAt || user.deletedAt) return null;
-  if (res && shouldRefresh(claims)) await setSessionCookie(res, user.id, user.role, user.sessionVersion);
-  return { user, entitlements: await getEntitlements(user.id) };
+  if (res && shouldRefresh(claims)) {
+    await setSessionCookie(res, user.id, user.role, user.sessionVersion, { mfaVerified: claims.mfaVerified });
+  }
+  return { user, entitlements: await getEntitlements(user.id), mfaVerified: claims.mfaVerified };
 }
 
 export async function requireAuth(
@@ -41,7 +46,24 @@ export async function requireAuth(
 export async function requireRole(req: NextApiRequest, res: NextApiResponse, ...roles: Role[]) {
   const ctx = await requireAuth(req, res);
   if (!roles.includes(ctx.user.role)) throw forbidden();
+  if (ctx.user.role === "admin") assertAdminMfa(ctx);
   return ctx;
+}
+
+/**
+ * The admin two-factor gate, enforced on every admin API route: an admin who
+ * has not enrolled is refused until they enroll, and an enrolled admin is
+ * refused until this session passes the challenge. The MFA endpoints
+ * themselves use requireAuth (not requireRole) so a gated admin can reach them.
+ */
+export function assertAdminMfa(ctx: AuthContext) {
+  const need = mfaRequirement(ctx.user, ctx.mfaVerified);
+  if (need === "enroll") {
+    throw forbidden("Admin accounts must set up two-factor authentication before using admin tools.", "MFA_ENROLLMENT_REQUIRED");
+  }
+  if (need === "verify") {
+    throw forbidden("Enter your two-factor authentication code to continue.", "MFA_VERIFICATION_REQUIRED");
+  }
 }
 
 const UPGRADE_MESSAGES: Partial<Record<Capability, string>> = {

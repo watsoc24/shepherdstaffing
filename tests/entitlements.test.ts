@@ -97,7 +97,7 @@ describe("server-side resolution (defect #3)", () => {
 
   it("requireEntitlement throws 403 UPGRADE_REQUIRED for trial contact attempts", async () => {
     const u = await trialUser();
-    const ctx = { user: u, entitlements: await getEntitlements(u.id) };
+    const ctx = { user: u, entitlements: await getEntitlements(u.id), mfaVerified: false };
     try {
       requireEntitlement(ctx, "canContact");
       throw new Error("should have thrown");

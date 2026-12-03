@@ -24,8 +24,12 @@ export default function Login() {
     setError(null);
     setNotice(null);
     try {
-      await apiFetch("/api/auth/login", { body: { email, password } });
+      const r = await apiFetch<{ mfaRequired?: boolean }>("/api/auth/login", { body: { email, password } });
       await refresh();
+      if (r.mfaRequired) {
+        await router.push(`/auth/mfa?next=${encodeURIComponent(safeNext(router.query.next))}`);
+        return;
+      }
       await router.push(safeNext(router.query.next));
     } catch (err) {
       setError(err as ApiError);

@@ -10,6 +10,10 @@ export interface SessionUser {
   subscriptionStatus: string;
   trialEndDate: string | null;
   mfaEnabled: boolean;
+  /** Set by /api/auth/me for admins: this session has passed the two-factor challenge. */
+  mfaVerified?: boolean;
+  /** Set by /api/auth/me for admins: enrollment or a challenge is still owed before admin access. */
+  mfaRequired?: boolean;
 }
 
 export interface ClientEntitlements {
