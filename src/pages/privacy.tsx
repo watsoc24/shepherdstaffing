@@ -1,12 +1,12 @@
 import { Layout } from "@/components/Layout";
 import { PRIVACY_VERSION } from "@/lib/legal";
 
-/** Draft privacy policy (versioned in src/lib/legal.ts) — plain language, for the owner and their attorney to finalize. */
+/** Draft privacy policy (versioned in src/lib/legal.ts): plain language, for the owner and their attorney to finalize. */
 export default function Privacy() {
   return (
     <Layout title="Privacy policy">
       <div className="container" style={{ padding: "32px 16px 64px", maxWidth: 680 }}>
-        <p className="label">Privacy policy — draft {PRIVACY_VERSION}</p>
+        <p className="label">Privacy policy, draft {PRIVACY_VERSION}</p>
         <h1>Privacy policy</h1>
         <p className="muted">Last updated: November 2026. This is a draft. Have it reviewed by an attorney before you rely on it.</p>
 
@@ -14,7 +14,7 @@ export default function Privacy() {
         <p>
           Your name, email, and role; what you put in your profile (public and private sections); PreQual
           screening answers; match scores; messages; interview answers and evaluations; subscription and
-          payment status (payments themselves are handled by Stripe — we never see your card number); and the
+          payment status (payments themselves are handled by Stripe, and we never see your card number); and the
           consents you accept. We also keep a security audit log: who signed in, what admins did, what was
           exported or deleted. The audit log never contains personal content.
         </p>
@@ -31,9 +31,9 @@ export default function Privacy() {
         <h2>What we share</h2>
         <p>
           Public profile sections are shown to matches. Private sections are not. We share data with our
-          processors only as the service needs it: Stripe (payments), Brevo (email), Supabase (database),
-          Upstash (rate limits), and Anthropic (AI coaching and match narratives — public fields only, never
-          private ones). We do not sell personal data.
+          processors only as the service needs it: Stripe (payments), Resend (email), Supabase (database),
+          Upstash (rate limits), and Anthropic (coaching and match narratives powered by its technology,
+          using public fields only, never private ones). We do not sell personal data.
         </p>
 
         <h2>Your choices</h2>
