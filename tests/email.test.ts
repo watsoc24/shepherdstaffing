@@ -5,7 +5,7 @@ import { resetEnvCache } from "@/lib/env";
 const sample = {
   to: "pastor@example.org",
   subject: "Confirm your email",
-  text: "Confirm: http://localhost:3000/verify?token=abc",
+  text: "Confirm your email address to finish signing up.",
   html: "<p>Confirm</p>",
   tag: "verification",
 };
@@ -42,7 +42,7 @@ describe("email transport (Resend)", () => {
       from: "Fit For Ministry <no-reply@fitforministry.com>",
       to: ["pastor@example.org"],
       subject: "Confirm your email",
-      text: "Confirm: http://localhost:3000/verify?token=abc",
+      text: "Confirm your email address to finish signing up.",
       html: "<p>Confirm</p>",
       tags: [{ name: "tag", value: "verification" }],
     });
