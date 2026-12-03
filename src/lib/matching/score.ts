@@ -1,5 +1,5 @@
 /**
- * M5 Matching — deterministic compatibility score, 0–100.
+ * M5 Matching: deterministic compatibility score, 0–100.
  *
  * The score itself is a transparent rubric, not an LLM judgement: every
  * point is traceable to a weight below, the same inputs always give the same
@@ -133,15 +133,15 @@ export function ruleNarrative(score: number, breakdown: Record<string, number>):
   const gaps = sorted
     .filter((e) => ratio(e) < 0.5)
     .slice(-2)
-    .map(([k]) => `Weaker ${AREA_LABELS[k].toLowerCase()} (${breakdown[k]} / ${MATCH_WEIGHTS[k]}) — worth exploring in conversation`);
+    .map(([k]) => `Weaker ${AREA_LABELS[k].toLowerCase()} (${breakdown[k]} / ${MATCH_WEIGHTS[k]}): worth exploring in conversation`);
   const recommendation =
     score >= 75
-      ? "Strong match — worth contacting."
+      ? "Strong match: worth contacting."
       : score >= 55
-        ? "Worth a closer look — talk through the gaps before deciding."
-        : "Weak fit on this pairing — the gaps outweigh the strengths.";
+        ? "Worth a closer look: talk through the gaps before deciding."
+        : "Weak fit on this pairing: the gaps outweigh the strengths.";
   return {
-    strengths: strengths.length ? strengths : ["Profiles are thin — scores rest on limited information."],
+    strengths: strengths.length ? strengths : ["Profiles are thin: scores rest on limited information."],
     gaps: gaps.length ? gaps : ["No major gaps in the scored areas."],
     recommendation,
   };

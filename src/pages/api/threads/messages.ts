@@ -6,7 +6,7 @@ import { sendReply } from "@/lib/messaging/threads";
 
 const schema = z.object({ threadId: z.string().min(1), body: messageText });
 
-/** POST /api/threads/messages — write in an accepted thread. */
+/** POST /api/threads/messages: write in an accepted thread. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

@@ -3,7 +3,7 @@ import { forbidden } from "@/lib/api/errors";
 import { requireAuth } from "@/lib/auth/guards";
 import { listThreads } from "@/lib/messaging/threads";
 
-/** GET /api/threads — the signed-in user's conversations, newest first. */
+/** GET /api/threads: the signed-in user's conversations, newest first. */
 export default api({
   GET: async (req, res) => {
     const ctx = await requireAuth(req, res);

@@ -7,7 +7,7 @@ import { getStripe } from "@/lib/billing/stripe";
 import { markSubscriptionCancelled, syncSubscription, syncSubscriptionById } from "@/lib/billing/subscriptions";
 
 /**
- * POST /api/billing/webhook — the only writer of subscription state.
+ * POST /api/billing/webhook: the only writer of subscription state.
  * Stripe signs every event; the signature is verified before anything else.
  * Each event id is claimed once (StripeEvent is the idempotency lock), so a
  * Stripe retry can never double-apply a payment. A claim is released if

@@ -1,9 +1,9 @@
 /**
- * M7 Interview — the async structured interview. One interview per
+ * M7 Interview: the async structured interview. One interview per
  * candidate: six written questions, answered in their own time, encrypted
  * at rest. A recruiter (admin) scores each answer 0–4 and writes an
  * evaluation; the candidate chooses which matched churches may see the
- * evaluation. Churches see the score and the evaluation — never the
+ * evaluation. Churches see the score and the evaluation: never the
  * candidate's raw answers. Those stay between the candidate and Fit For Ministry.
  *
  * Score: sum of the six 0–4 question scores (max 24), scaled to 0–100.
@@ -18,7 +18,7 @@ export interface InterviewQuestion {
 export const INTERVIEW_QUESTIONS: InterviewQuestion[] = [
   {
     id: "calling",
-    prompt: "Tell us about the moment you knew ministry was your calling — and how that calling has been tested since.",
+    prompt: "Tell us about the moment you knew ministry was your calling, and how that calling has been tested since.",
     hint: "We are listening for a real story, not a slogan. Name the moment and the cost.",
   },
   {
@@ -44,12 +44,12 @@ export const INTERVIEW_QUESTIONS: InterviewQuestion[] = [
   {
     id: "family",
     prompt: "Ministry and family compete for the same hours. How do you protect your family, and what do you need from a church to do that well?",
-    hint: "Be concrete — rhythms, boundaries, and what you actually ask for.",
+    hint: "Be concrete: rhythms, boundaries, and what you actually ask for.",
   },
 ];
 
 export const INTERVIEW_CONSENT_TEXT =
-  "By starting this interview you agree that Fit For Ministry may store your answers encrypted, share the evaluation — not your raw answers — only with churches you choose, and keep your answers private from other candidates and churches. You can request a copy or a deletion of your answers at any time.";
+  "By starting this interview you agree that Fit For Ministry may store your answers encrypted, share the evaluation (not your raw answers) only with churches you choose, and keep your answers private from other candidates and churches. You can request a copy or a deletion of your answers at any time.";
 
 export const ANSWER_MIN_LENGTH = 10;
 export const ANSWER_MAX_LENGTH = 2000;

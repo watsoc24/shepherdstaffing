@@ -11,7 +11,7 @@ const schema = z.object({
   recruiterNotes: text(2000).nullable().default(null),
 });
 
-/** POST /api/interviews/evaluate — recruiter (admin) scores a submitted interview, 0–4 per question. The score is the rubric, not a model. */
+/** POST /api/interviews/evaluate: recruiter (admin) scores a submitted interview, 0–4 per question. The score is the rubric, not a model. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

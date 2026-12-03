@@ -8,7 +8,7 @@ const querySchema = z.object({
   tier: z.enum(["assisted", "full"]).optional(),
 });
 
-/** GET /api/admin/inquiries — the intake queue, newest first. Admin only. */
+/** GET /api/admin/inquiries: the intake queue, newest first. Admin only. */
 export default api({
   GET: async (req, res) => {
     await requireRole(req, res, "admin");

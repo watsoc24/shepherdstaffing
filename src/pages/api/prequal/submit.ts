@@ -15,7 +15,7 @@ const schema = z.object({
 });
 
 /**
- * POST /api/prequal/submit — public lead-magnet endpoint.
+ * POST /api/prequal/submit: public lead-magnet endpoint.
  * Scores server-side from validated answers; a client-supplied score is never trusted.
  * Links the assessment to the signed-in candidate when one exists, and to a
  * church when a valid churchId is supplied. No free-text answers in v1.

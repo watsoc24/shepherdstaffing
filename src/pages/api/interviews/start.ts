@@ -2,7 +2,7 @@ import { api } from "@/lib/api/handler";
 import { requireAuth, requireEntitlement } from "@/lib/auth/guards";
 import { startInterview } from "@/lib/interview/service";
 
-/** POST /api/interviews/start — begin (or return to) the interview draft. Trial members may take it; the consent version is recorded. */
+/** POST /api/interviews/start: begin (or return to) the interview draft. Trial members may take it; the consent version is recorded. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

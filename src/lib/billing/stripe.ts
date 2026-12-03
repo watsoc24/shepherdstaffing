@@ -3,7 +3,7 @@ import { env } from "../env";
 import { HttpError } from "../api/errors";
 
 /**
- * M4 Billing — Stripe client and plan prices. Test-mode keys until launch
+ * M4 Billing: Stripe client and plan prices. Test-mode keys until launch
  * (see .env.example). Prices live in env, never in code, so a price change
  * is a config change, not a deploy.
  */

@@ -103,7 +103,7 @@ export const softDelete = (id: string) =>
 
 export const setRole = (id: string, role: "candidate" | "church" | "admin") => db().user.update({ where: { id }, data: { role } });
 
-/** Admin list: no password hashes, no tokens — only what an admin needs to see. */
+/** Admin list: no password hashes, no tokens: only what an admin needs to see. */
 export const listRecent = (take = 50) =>
   db().user.findMany({
     orderBy: { createdAt: "desc" },

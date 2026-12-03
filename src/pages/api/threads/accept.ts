@@ -5,7 +5,7 @@ import { respondToThread } from "@/lib/messaging/threads";
 
 const schema = z.object({ threadId: z.string().min(1) });
 
-/** POST /api/threads/accept — the recipient accepts a contact request. Contact details are shared from this point on. */
+/** POST /api/threads/accept: the recipient accepts a contact request. Contact details are shared from this point on. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

@@ -5,7 +5,7 @@ import { submitInterview } from "@/lib/interview/service";
 
 const schema = z.object({ interviewId: z.string().min(1) });
 
-/** POST /api/interviews/submit — submit the interview. Every question must be answered; the draft then locks. */
+/** POST /api/interviews/submit: submit the interview. Every question must be answered; the draft then locks. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

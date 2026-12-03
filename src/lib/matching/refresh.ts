@@ -4,10 +4,10 @@ import { MATCH_MODEL_VERSION, inputsHash, ruleNarrative, scoreMatch, type MatchI
 import { generateNarrative } from "./narrative";
 
 /**
- * M5 Matching — refresh one side's matches against the other side's public
+ * M5 Matching: refresh one side's matches against the other side's public
  * listings. Deterministic scoring runs for every pair; the LLM narrative is
  * generated only for the top 5 pairs by score, the rest get the rule-based
- * narrative — otherwise a refresh could fire a hundred model calls.
+ * narrative; otherwise a refresh could fire a hundred model calls.
  * A pair whose inputs have not changed is skipped (inputsHash), so refreshes
  * are cheap after the first run. Capped at 50 counterparties per refresh.
  */

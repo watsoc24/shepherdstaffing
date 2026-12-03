@@ -3,7 +3,7 @@ import { env } from "../env";
 import { HttpError } from "../api/errors";
 
 /**
- * M5 Matching + Chat — Anthropic client. No API key or model in env means
+ * M5 Matching + Chat: Anthropic client. No API key or model in env means
  * AI features are unavailable, and callers fall back to deterministic
  * behaviour (the match scorer) or a clear 503 (chat). Never invented in code.
  */

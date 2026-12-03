@@ -5,7 +5,7 @@ import { verifyCandidate } from "@/lib/admin/service";
 
 const schema = z.object({ candidateId: z.string().min(1), verified: z.boolean() });
 
-/** POST /api/admin/verify-candidate — verify (or unverify) a candidate. Audited; verification is admin-only by design. */
+/** POST /api/admin/verify-candidate: verify (or unverify) a candidate. Audited; verification is admin-only by design. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

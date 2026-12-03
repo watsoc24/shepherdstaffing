@@ -10,9 +10,9 @@ const querySchema = z.object({
 });
 
 /**
- * GET /api/prequal/assessments — the hiring team's read path.
+ * GET /api/prequal/assessments: the hiring team's read path.
  * Churches see only assessments submitted for their church (churchId match),
- * including the applicant's email so they can follow up — that is the point
+ * including the applicant's email so they can follow up: that is the point
  * of applying. Candidates see only their own assessments. Admins are not
  * served here yet (admin tooling is M8); this is deliberately narrow.
  */

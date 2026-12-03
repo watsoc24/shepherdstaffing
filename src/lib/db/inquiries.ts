@@ -15,7 +15,7 @@ export interface NewInquiry {
   notes?: string | null;
 }
 
-/** Persists every field (first pass dropped name/email/church — defect #10). */
+/** Persists every field (first pass dropped name/email/church; defect #10). */
 export const create = (i: NewInquiry) => db().inquiry.create({ data: i });
 
 export const list = (filter: { status?: InquiryStatus; tier?: InquiryTier } = {}) =>

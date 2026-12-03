@@ -23,7 +23,7 @@ const GROUPS: { title: string; ids: string[] }[] = [
   { title: "Communication", ids: ["comm_example", "reliability"] },
 ];
 
-/** Public PreQual screening — the free lead magnet. Scores are computed server-side. */
+/** Public PreQual screening: the free lead magnet. Scores are computed server-side. */
 export default function PreQual() {
   const [form, setForm] = useState({ name: "", email: "", role: PREQUAL_ROLES[0] });
   // Keyed by option label as well as value: two options can share a value
@@ -58,14 +58,14 @@ export default function PreQual() {
         <section className="container" style={{ padding: "48px 0" }}>
           <p className="label">PreQual screening · {form.role}</p>
           <h1>
-            {result.score} / 100 — {RECOMMENDATION_LABEL[result.recommendation]}
+            {result.score} / 100: {RECOMMENDATION_LABEL[result.recommendation]}
           </h1>
           <p>
             {result.recommendation === "advance"
-              ? "Advance to interview — this looks like a strong fit on the screening questions."
+              ? "Advance to interview. This looks like a strong fit on the screening questions."
               : result.recommendation === "review"
-                ? "Review — worth a closer look from the hiring team."
-                : "Not advancing on this screening — usually because of a must-have answer or a low overall score."}
+                ? "Review: worth a closer look from the hiring team."
+                : "Not advancing on this screening, usually because of a must-have answer or a low overall score."}
           </p>
           <ul>
             {(Object.keys(PREQUAL_WEIGHTS) as (keyof typeof PREQUAL_WEIGHTS)[]).map((k) => (
@@ -93,7 +93,7 @@ export default function PreQual() {
         <p className="label">PreQual screening · by Fit For Ministry</p>
         <h1>Prequalify in about 5 minutes.</h1>
         <p style={{ maxWidth: 560 }}>
-          Answer honestly — there are no trick questions. Your answers are scored the same way for every
+          Answer honestly. There are no trick questions. Your answers are scored the same way for every
           applicant, and the hiring team sees a 0–100 score with a clear Advance / Review / Not advancing
           recommendation.
         </p>
@@ -163,7 +163,7 @@ export default function PreQual() {
             {busy ? "Scoring…" : "See my result →"}
           </button>
           <p className="muted" style={{ marginTop: 12 }}>
-            Demo note: screening questions have not had legal review — review them for your jurisdiction and role
+            Demo note: screening questions have not had legal review. Review them for your jurisdiction and role
             before live use.
           </p>
         </form>

@@ -5,7 +5,7 @@ import { env } from "../env";
 /**
  * The ONLY place a database connection is created. Routes never import this;
  * they call the table modules in src/lib/db/*. All queries are parameterized
- * by Prisma — user input is never concatenated into SQL.
+ * by Prisma: user input is never concatenated into SQL.
  */
 const g = globalThis as unknown as { prisma?: PrismaClient };
 

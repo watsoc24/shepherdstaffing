@@ -25,7 +25,7 @@ function render(p: Parts): Email {
     ...p.paragraphs.flatMap((x) => [x, ""]),
     ...(p.cta ? [`${p.cta.label}: ${p.cta.url}`, ""] : []),
     ...(p.footerNote ? [p.footerNote, ""] : []),
-    `— ${BRAND}`,
+    `${BRAND}`,
     app,
     ...(p.unsubscribeUrl ? ["", `Unsubscribe: ${p.unsubscribeUrl}`] : []),
   ];
@@ -56,7 +56,7 @@ export const verificationEmail = (to: string, name: string, token: string, opts?
     paragraphs: [
       opts?.admin
         ? "Please confirm your email address to finish setting up your admin account."
-        : "Please confirm your email address. Your 7-day free trial begins as soon as you do — no credit card needed.",
+        : "Please confirm your email address. Your 7-day free trial begins as soon as you do. No credit card needed.",
     ],
     cta: { label: "Confirm my email", url: url(`/verify-email?token=${encodeURIComponent(token)}`) },
     footerNote: "This link expires in 24 hours. If you didn't create an account, you can ignore this email.",
@@ -77,7 +77,7 @@ export const welcomeTrialEmail = (to: string, name: string, trialEnds: Date) =>
   render({
     to,
     tag: "welcome",
-    subject: `Welcome to ${BRAND} — your trial has started`,
+    subject: `Welcome to ${BRAND}: your trial has started`,
     greeting: `Welcome, ${first(name)}.`,
     paragraphs: [
       `Your free trial runs until ${trialEnds.toUTCString().slice(0, 16)}.`,
@@ -94,7 +94,7 @@ export const passwordResetEmail = (to: string, name: string, token: string) =>
     greeting: `Hi ${first(name)},`,
     paragraphs: ["We received a request to reset your password."],
     cta: { label: "Choose a new password", url: url(`/reset-password?token=${encodeURIComponent(token)}`) },
-    footerNote: "This link expires in 1 hour and can be used once. If you didn't ask for this, you can ignore this email — your password won't change.",
+    footerNote: "This link expires in 1 hour and can be used once. If you didn't ask for this, you can ignore this email; your password won't change.",
   });
 
 export const passwordChangedEmail = (to: string, name: string) =>

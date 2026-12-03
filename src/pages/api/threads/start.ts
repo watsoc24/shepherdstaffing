@@ -7,7 +7,7 @@ import { startThread } from "@/lib/messaging/threads";
 const schema = z.object({ matchId: z.string().min(1), message: messageText });
 
 /**
- * POST /api/threads/start — contact a match. Membership required
+ * POST /api/threads/start: contact a match. Membership required
  * (canContact); the match must exist and not be dismissed. An open thread
  * is returned as-is; a declined one reopens with the new first message.
  */

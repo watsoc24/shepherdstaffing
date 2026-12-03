@@ -5,7 +5,7 @@ import { resolveReport } from "@/lib/admin/service";
 
 const schema = z.object({ reportId: z.string().min(1), status: z.enum(["open", "reviewed", "actioned"]) });
 
-/** POST /api/admin/reports/resolve — mark a report reviewed or actioned. Audited. */
+/** POST /api/admin/reports/resolve: mark a report reviewed or actioned. Audited. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

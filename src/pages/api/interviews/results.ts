@@ -5,7 +5,7 @@ import { getResultForChurch } from "@/lib/interview/service";
 
 const querySchema = z.object({ interviewId: z.string().min(1) });
 
-/** GET /api/interviews/results?interviewId= — one shared evaluation: score, per-question notes, recruiter note. Never the raw answers. */
+/** GET /api/interviews/results?interviewId=: one shared evaluation: score, per-question notes, recruiter note. Never the raw answers. */
 export default api({
   GET: async (req, res) => {
     const ctx = await requireAuth(req, res);

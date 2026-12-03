@@ -28,8 +28,8 @@ const candidateUpdateSchema = z.object({
 });
 
 /**
- * GET /api/profiles/candidate — the signed-in candidate's own profile, decrypted.
- * PUT /api/profiles/candidate — save it. Private fields are encrypted by
+ * GET /api/profiles/candidate: the signed-in candidate's own profile, decrypted.
+ * PUT /api/profiles/candidate: save it. Private fields are encrypted by
  * lib/profiles before they reach the DB; ciphertext is never returned.
  * Profile score is recomputed from completeness on every save.
  */

@@ -1,10 +1,10 @@
 /**
- * M3 Profiles — the only sanctioned path to the encrypted profile columns.
+ * M3 Profiles: the only sanctioned path to the encrypted profile columns.
  *
  * Callers never touch `*Enc` ciphertext directly: this module decrypts on
  * read and re-encrypts on write, binding each field name as AAD (see
  * lib/security/crypto.ts). Plaintext private fields are never sent to AI,
- * never put in a public listing, and `familyNotes` is recruiter-only — it is
+ * never put in a public listing, and `familyNotes` is recruiter-only: it is
  * not returned by the candidate's own public view either.
  *
  * The module is pure: it takes plain row objects and returns plain values,
@@ -67,7 +67,7 @@ export type CandidatePublicView = Omit<CandidateProfile, "callingNotes" | "nonNe
 /** What another user may see of a church: public fields only, no deal-breakers. */
 export type ChurchPublicView = Omit<ChurchProfile, "dealBreakers">;
 
-/** Minimal row shape the decryptors need — mirrors the Prisma models, no DB import. */
+/** Minimal row shape the decryptors need: mirrors the Prisma models, no DB import. */
 type CandidateRow = {
   id: string; displayCode: string;
   name: string | null; position: string | null; theology: string | null;

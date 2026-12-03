@@ -15,7 +15,7 @@ const SYSTEM =
 
 /**
  * LLM narrative for a match, with a deterministic fallback. Public fields
- * only — private/encrypted profile notes are never sent to the model.
+ * only: private/encrypted profile notes are never sent to the model.
  * Returns the source so callers can tell the user what wrote it.
  */
 export async function generateNarrative(

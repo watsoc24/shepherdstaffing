@@ -2,7 +2,7 @@ import { api } from "@/lib/api/handler";
 import { requireRole } from "@/lib/auth/guards";
 import { listCandidates } from "@/lib/admin/service";
 
-/** GET /api/admin/candidates — candidates with verification state. Public fields only; private fields need the audited decrypt endpoint. */
+/** GET /api/admin/candidates: candidates with verification state. Public fields only; private fields need the audited decrypt endpoint. */
 export default api({
   GET: async (req, res) => {
     await requireRole(req, res, "admin");

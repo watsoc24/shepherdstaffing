@@ -4,8 +4,8 @@ import type { SubscriptionStatus, Role } from "../../generated/prisma/client";
 
 /**
  * The single source of truth for what a user may do (spec §6). Resolved
- * server-side from the database on every request — never from the session
- * cookie (defect #3) — and cached for at most 60s. The Stripe webhook and any
+ * server-side from the database on every request, never from the session
+ * cookie (defect #3), and cached for at most 60s. The Stripe webhook and any
  * subscription/trial change call invalidateEntitlements() so paying unlocks
  * access immediately, and an expiring trial is enforced mid-session.
  */

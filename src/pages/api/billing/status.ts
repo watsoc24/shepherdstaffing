@@ -4,7 +4,7 @@ import { subscriptions } from "@/lib/db";
 import { getEntitlements } from "@/lib/billing/entitlements";
 
 /**
- * GET /api/billing/status — what the account/billing page shows: membership
+ * GET /api/billing/status: what the account/billing page shows: membership
  * state, the latest subscription row, and the trial end date. Read-only.
  */
 export default api({

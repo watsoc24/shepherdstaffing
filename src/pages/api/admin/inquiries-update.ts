@@ -11,7 +11,7 @@ const schema = z.object({
   internalNotes: text(2000).nullable().optional(),
 });
 
-/** POST /api/admin/inquiries/update — move an inquiry through the pipeline or assign it. Audited. */
+/** POST /api/admin/inquiries/update: move an inquiry through the pipeline or assign it. Audited. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

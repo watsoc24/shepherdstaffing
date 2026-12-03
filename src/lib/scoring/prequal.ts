@@ -1,7 +1,7 @@
 /**
  * PreQual screening, ported from ~/workspace/projects/prequal-ai/app.js (Nov 10, 2026).
  *
- * Pure module: no DB, no Next, no network. Server-side scoring only — the API
+ * Pure module: no DB, no Next, no network. Server-side scoring only: the API
  * re-scores from validated answers and never trusts a client-supplied score.
  *
  * Weights, question text and option values are verbatim from the PreQual build.
@@ -49,14 +49,14 @@ export const PREQUAL_KNOCKOUTS: PreQualQuestion[] = [
 
 export const PREQUAL_QUESTIONS: PreQualQuestion[] = [
   scored("exp_years", "experience", "How much directly relevant experience do you have for this type of role?", [[4, "3+ years"], [3, "1–2 years"], [2, "Less than 1 year, but some related experience"], [1, "No direct experience, but transferable skills"], [0, "No relevant experience"]]),
-  scored("exp_example", "experience", "Have you done this kind of work in a small team, church, or small business before?", [[4, "Yes — same setting, similar role"], [3, "Yes — similar work, different setting"], [2, "Somewhat — volunteered or helped informally"], [1, "A little — I understand the work"], [0, "No"]]),
+  scored("exp_example", "experience", "Have you done this kind of work in a small team, church, or small business before?", [[4, "Yes: same setting, similar role"], [3, "Yes: similar work, different setting"], [2, "Somewhat: volunteered or helped informally"], [1, "A little: I understand the work"], [0, "No"]]),
   scored("avail_start", "availability", "When could you start?", [[4, "Immediately / within 1 week"], [3, "Within 2 weeks"], [2, "Within 1 month"], [1, "In 1–2 months"], [0, "Not sure yet"]]),
   scored("avail_hours", "availability", "How many hours per week can you reliably work?", [[4, "The full hours listed for the role"], [3, "Most of the hours, with minor limits"], [2, "About half the hours"], [1, "Only a few hours a week"], [0, "My availability is very limited"]]),
-  scored("skill_tools", "practical", "How comfortable are you with the day-to-day tools for this role (email, calendar, basic office / point-of-sale / childcare routines as relevant)?", [[4, "Very comfortable — I use them daily"], [3, "Comfortable"], [2, "Somewhat comfortable"], [1, "Learning, but willing"], [0, "Not comfortable yet"]]),
-  scored("skill_learn", "practical", "When you do not know how to do something, what do you usually do?", [[4, "Ask, look it up, and learn it — then document it"], [3, "Ask someone and learn it"], [2, "Try on my own first, then ask"], [1, "Wait until someone shows me"], [0, "Avoid it if I can"]]),
-  scored("mission_why", "mission", "Why does this kind of work — serving a small business or a church community — appeal to you?", [[4, "I care about the mission and the people served"], [3, "I like small teams and direct impact"], [2, "It sounds like a good fit for my skills"], [1, "I mainly need a job right now"], [0, "No particular reason"]]),
+  scored("skill_tools", "practical", "How comfortable are you with the day-to-day tools for this role (email, calendar, basic office / point-of-sale / childcare routines as relevant)?", [[4, "Very comfortable: I use them daily"], [3, "Comfortable"], [2, "Somewhat comfortable"], [1, "Learning, but willing"], [0, "Not comfortable yet"]]),
+  scored("skill_learn", "practical", "When you do not know how to do something, what do you usually do?", [[4, "Ask, look it up, and learn it, then document it"], [3, "Ask someone and learn it"], [2, "Try on my own first, then ask"], [1, "Wait until someone shows me"], [0, "Avoid it if I can"]]),
+  scored("mission_why", "mission", "Why does this kind of work, serving a small business or a church community, appeal to you?", [[4, "I care about the mission and the people served"], [3, "I like small teams and direct impact"], [2, "It sounds like a good fit for my skills"], [1, "I mainly need a job right now"], [0, "No particular reason"]]),
   scored("mission_team", "mission", "How do you handle working with people who hold different views or backgrounds than you?", [[4, "Respectfully, and I look for common ground"], [3, "Respectfully, and I focus on the work"], [2, "Usually fine"], [1, "It can be hard for me"], [0, "I prefer to avoid it"]]),
-  scored("comm_example", "communication", "How would a previous manager, pastor, or teammate describe your communication?", [[4, "Clear, prompt, and reliable"], [3, "Clear and reliable"], [2, "Usually good"], [1, "Mixed — I am working on it"], [0, "Not sure / hard to say"]]),
+  scored("comm_example", "communication", "How would a previous manager, pastor, or teammate describe your communication?", [[4, "Clear, prompt, and reliable"], [3, "Clear and reliable"], [2, "Usually good"], [1, "Mixed: I am working on it"], [0, "Not sure / hard to say"]]),
   scored("reliability", "communication", "If you are running late or cannot make a shift, what do you do?", [[4, "Tell the team as early as possible and offer a plan"], [3, "Tell someone right away"], [2, "Tell someone when I can"], [1, "Usually just show up when I can"], [0, "Not sure"]]),
 ];
 

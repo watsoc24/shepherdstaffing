@@ -19,7 +19,7 @@ type ResultDetail = SharedRow & {
   evaluation: { scores: Record<string, number>; notes: Record<string, string>; questions: { id: string; prompt: string }[] } | null;
 };
 
-/** M7 church view: evaluated interviews shared with this church. Scores and evaluations — never the candidate's raw answers. */
+/** M7 church view: evaluated interviews shared with this church. Scores and evaluations: never the candidate's raw answers. */
 export default function InterviewResults() {
   const [rows, setRows] = useState<SharedRow[]>([]);
   const [detail, setDetail] = useState<ResultDetail | null>(null);
@@ -49,7 +49,7 @@ export default function InterviewResults() {
         <p className="label">Interview results</p>
         <h1>Interviews shared with you</h1>
         <p className="muted">
-          Candidates choose who sees their evaluation. You see the recruiter&apos;s score and notes — not the
+          Candidates choose who sees their evaluation. You see the recruiter&apos;s score and notes, not the
           candidate&apos;s raw answers. Viewing results requires a membership.
         </p>
         {error && <Banner tone="error">{error.message}</Banner>}
@@ -63,7 +63,7 @@ export default function InterviewResults() {
               {rows.map((r) => (
                 <button key={r.id} type="button" className="card" style={{ display: "block", width: "100%", textAlign: "left", marginBottom: 12 }}
                   onClick={() => open(r.id)}>
-                  <strong>{r.score ?? "—"} / 100</strong> · {r.candidate.position ?? "Open role"} · {r.candidate.displayCode}
+                  <strong>{r.score ?? "n/a"} / 100</strong> · {r.candidate.position ?? "Open role"} · {r.candidate.displayCode}
                   <br />
                   <span className="muted">{r.submittedAt ? `Submitted ${r.submittedAt.slice(0, 10)}` : ""}</span>
                 </button>
@@ -73,12 +73,12 @@ export default function InterviewResults() {
               {detail ? (
                 <>
                   <h2 style={{ marginTop: 0 }}>
-                    {detail.score ?? "—"} / 100 · {detail.candidate.position ?? "Open role"} · {detail.candidate.displayCode}
+                    {detail.score ?? "n/a"} / 100 · {detail.candidate.position ?? "Open role"} · {detail.candidate.displayCode}
                   </h2>
                   {detail.recruiterNotes && <p>{detail.recruiterNotes}</p>}
                   {detail.evaluation?.questions.map((q) => (
                     <div key={q.id} className="card" style={{ marginBottom: 12 }}>
-                      <p style={{ margin: "0 0 8px" }}><strong>{detail.evaluation?.scores[q.id] ?? "—"} / 4</strong> — {q.prompt}</p>
+                      <p style={{ margin: "0 0 8px" }}><strong>{detail.evaluation?.scores[q.id] ?? "n/a"} / 4</strong>: {q.prompt}</p>
                       {detail.evaluation?.notes[q.id] && <p className="muted" style={{ margin: 0 }}>{detail.evaluation.notes[q.id]}</p>}
                     </div>
                   ))}

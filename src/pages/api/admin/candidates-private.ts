@@ -6,7 +6,7 @@ import { readCandidatePrivate } from "@/lib/admin/service";
 const schema = z.object({ candidateId: z.string().min(1) });
 
 /**
- * POST /api/admin/candidates/private — read a candidate's decrypted private
+ * POST /api/admin/candidates/private: read a candidate's decrypted private
  * fields. Admin only, and the read is written to the audit log. This is
  * the only place an admin may see them.
  */

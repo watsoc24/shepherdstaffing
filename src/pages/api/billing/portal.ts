@@ -4,7 +4,7 @@ import { requireAuth } from "@/lib/auth/guards";
 import { appUrl, getStripe } from "@/lib/billing/stripe";
 
 /**
- * POST /api/billing/portal — open Stripe's customer portal, where the member
+ * POST /api/billing/portal: open Stripe's customer portal, where the member
  * updates their card, changes plan, or cancels. Cancellation itself is
  * handled by Stripe and lands back here through the webhook.
  */

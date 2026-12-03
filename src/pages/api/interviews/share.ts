@@ -5,7 +5,7 @@ import { setSharing } from "@/lib/interview/service";
 
 const schema = z.object({ interviewId: z.string().min(1), churchIds: z.array(z.string().min(1)).max(50) });
 
-/** POST /api/interviews/share — the candidate chooses which matched churches may see the evaluation. */
+/** POST /api/interviews/share: the candidate chooses which matched churches may see the evaluation. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

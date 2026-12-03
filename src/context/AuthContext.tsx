@@ -38,7 +38,7 @@ interface AuthState {
 
 const Ctx = createContext<AuthState | null>(null);
 
-/** Client-side view of the session. Display only — the server enforces every rule. */
+/** Client-side view of the session. Display only: the server enforces every rule. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [entitlements, setEntitlements] = useState<ClientEntitlements | null>(null);

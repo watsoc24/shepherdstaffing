@@ -17,13 +17,13 @@ import { decrypt } from "../security/crypto";
 import { audit } from "../security/audit";
 
 /**
- * M9 Compliance — the user's own data, on their terms.
+ * M9 Compliance: the user's own data, on their terms.
  *
  * Export: everything we hold about a user, as JSON, with secrets stripped.
  * The user gets their *own* private fields decrypted (they are theirs);
  * nobody else's data is ever in the file.
  *
- * Delete: a soft delete — the account is closed, sessions revoked, and the
+ * Delete: a soft delete. The account is closed, sessions revoked, and the
  * row is marked deletedAt. Personal data is purged within 30 days (see
  * docs/RETENTION.md); the audit log keeps the event, never the content.
  * An active paid subscription must be cancelled first (Billing → Manage),
@@ -109,7 +109,7 @@ export async function buildExport(userId: string) {
   return data;
 }
 
-/** Close the account: cancel nothing silently — an active subscription must be cancelled first. */
+/** Close the account: cancel nothing silently: an active subscription must be cancelled first. */
 export async function requestDeletion(userId: string) {
   const user = await users.findById(userId);
   if (!user) throw notFound("User not found");

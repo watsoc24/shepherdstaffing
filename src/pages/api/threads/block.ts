@@ -5,7 +5,7 @@ import { blockThread } from "@/lib/messaging/threads";
 
 const schema = z.object({ threadId: z.string().min(1) });
 
-/** POST /api/threads/block — block the other party and close the thread. */
+/** POST /api/threads/block: block the other party and close the thread. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

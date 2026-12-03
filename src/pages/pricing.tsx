@@ -8,7 +8,7 @@ import { apiFetch, type ApiError } from "@/lib/client/apiFetch";
 import { PLANS, type BillingInterval } from "@/lib/billing/stripe";
 
 /**
- * M4 Billing — public pricing. One membership, two intervals: $49/month or
+ * M4 Billing: public pricing. One membership, two intervals: $49/month or
  * $299/year. Every account starts with a 7-day free trial at email
  * verification; membership is what unlocks contacting matches and full
  * listings. PreQual screening stays free.
@@ -44,9 +44,9 @@ export default function Pricing() {
         <h1>One membership. Every match.</h1>
         <p style={{ maxWidth: 560 }}>
           Every account starts with a 7-day free trial when you verify your email. A membership is what lets you
-          see matches in full and get in touch — and PreQual screening stays free either way.
+          see matches in full and get in touch, and PreQual screening stays free either way.
         </p>
-        {router.query.cancelled && <Banner tone="info">Checkout was cancelled — nothing was charged. Your trial keeps running.</Banner>}
+        {router.query.cancelled && <Banner tone="info">Checkout was cancelled. Nothing was charged. Your trial keeps running.</Banner>}
         {isPaid && (
           <Banner tone="success">
             You already have a membership. Manage it in <Link href="/dashboard/billing">Billing</Link>.
@@ -77,7 +77,7 @@ export default function Pricing() {
           })}
         </div>
         <p className="muted" style={{ marginTop: 24 }}>
-          Cancel anytime in Billing — access runs to the end of the paid period. Payments are processed by Stripe;
+          Cancel anytime in Billing. Access runs to the end of the paid period. Payments are processed by Stripe;
           Fit For Ministry never sees your card number.
         </p>
       </div>

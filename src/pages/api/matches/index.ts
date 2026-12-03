@@ -5,10 +5,10 @@ import { candidates, churches, matches } from "@/lib/db";
 import { getEntitlements } from "@/lib/billing/entitlements";
 
 /**
- * GET /api/matches — the signed-in user's own matches, best first.
+ * GET /api/matches: the signed-in user's own matches, best first.
  * Scores are visible on trial and paid plans; the full breakdown, strengths,
  * gaps and recommendation need the detail entitlement (paid, or in trial).
- * The other side is shown by display code and position only — full listings
+ * The other side is shown by display code and position only; full listings
  * are a separate entitlement, enforced where listings are served.
  */
 export default api({

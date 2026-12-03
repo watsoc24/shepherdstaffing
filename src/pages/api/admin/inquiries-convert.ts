@@ -5,7 +5,7 @@ import { convertInquiry } from "@/lib/admin/service";
 
 const schema = z.object({ inquiryId: z.string().min(1) });
 
-/** POST /api/admin/inquiries/convert — turn a won inquiry into an assisted/full engagement. Admin only, audited. */
+/** POST /api/admin/inquiries/convert: turn a won inquiry into an assisted/full engagement. Admin only, audited. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

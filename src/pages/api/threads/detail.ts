@@ -5,7 +5,7 @@ import { getThreadDetail } from "@/lib/messaging/threads";
 
 const querySchema = z.object({ threadId: z.string().min(1) });
 
-/** GET /api/threads/detail?threadId= — one conversation with its messages. Reading marks the other side's messages read. */
+/** GET /api/threads/detail?threadId=: one conversation with its messages. Reading marks the other side's messages read. */
 export default api({
   GET: async (req, res) => {
     const ctx = await requireAuth(req, res);

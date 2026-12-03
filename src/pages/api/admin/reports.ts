@@ -5,7 +5,7 @@ import { listReports } from "@/lib/admin/service";
 
 const querySchema = z.object({ status: z.enum(["open", "reviewed", "actioned"]).optional() });
 
-/** GET /api/admin/reports — the moderation queue. Admin only. */
+/** GET /api/admin/reports: the moderation queue. Admin only. */
 export default api({
   GET: async (req, res) => {
     await requireRole(req, res, "admin");

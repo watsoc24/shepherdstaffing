@@ -7,7 +7,7 @@ import { appUrl, getPriceId, getStripe, type BillingInterval } from "@/lib/billi
 const schema = z.object({ interval: z.enum(["monthly", "annual"]) });
 
 /**
- * POST /api/billing/checkout — start a membership. Creates (or reuses) the
+ * POST /api/billing/checkout: start a membership. Creates (or reuses) the
  * Stripe customer, then a Checkout Session for the chosen plan. Nothing
  * about the subscription is written to our DB here: the webhook records it
  * when Stripe confirms payment, so an abandoned checkout never grants access.

@@ -9,7 +9,7 @@ const schema = z.object({
   answers: z.record(z.string(), text(2000)),
 });
 
-/** POST /api/interviews/answers — save draft answers. Encrypted at rest; drafts only. */
+/** POST /api/interviews/answers: save draft answers. Encrypted at rest; drafts only. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

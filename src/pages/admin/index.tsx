@@ -119,7 +119,7 @@ export default function Admin() {
 
             <h2>Engagements ({engagements.length})</h2>
             {engagements.length === 0 ? (
-              <p className="muted">No engagements yet — convert a won inquiry to start one.</p>
+              <p className="muted">No engagements yet. Convert a won inquiry to start one.</p>
             ) : (
               engagements.map((e) => (
                 <p key={e.id} className="card">{e.tier} · {e.stage} · {e.inquiry?.churchName ?? e.church?.displayCode ?? ""}</p>
@@ -160,10 +160,10 @@ export default function Admin() {
             {privateView && (
               <div className="card" style={{ marginBottom: 12 }}>
                 <p><strong>Private fields for {privateView.name}</strong> (audited read)</p>
-                <p>Calling notes: {privateView.callingNotes ?? "—"}</p>
-                <p>Non-negotiables: {privateView.nonNegotiables ?? "—"}</p>
-                <p>Private notes: {privateView.privateNotes ?? "—"}</p>
-                <p>Family notes: {privateView.familyNotes ?? "—"}</p>
+                <p>Calling notes: {privateView.callingNotes ?? "n/a"}</p>
+                <p>Non-negotiables: {privateView.nonNegotiables ?? "n/a"}</p>
+                <p>Private notes: {privateView.privateNotes ?? "n/a"}</p>
+                <p>Family notes: {privateView.familyNotes ?? "n/a"}</p>
                 <button className="btn btn-ghost" type="button" onClick={() => setPrivateView(null)}>Hide</button>
               </div>
             )}

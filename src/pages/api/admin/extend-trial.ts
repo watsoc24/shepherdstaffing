@@ -5,7 +5,7 @@ import { extendUserTrial } from "@/lib/admin/service";
 
 const schema = z.object({ userId: z.string().min(1), days: z.number().int().min(1).max(90) });
 
-/** POST /api/admin/extend-trial — add 1–90 days to a trial, from its current end (or today). Audited. */
+/** POST /api/admin/extend-trial: add 1–90 days to a trial, from its current end (or today). Audited. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

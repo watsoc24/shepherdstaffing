@@ -1,5 +1,5 @@
 /**
- * M6 Messaging — pure permission rules for threads. No DB, no email, no
+ * M6 Messaging: pure permission rules for threads. No DB, no email, no
  * session: every rule is a function of the facts, so it is unit-testable.
  *
  * The shape of the product:
@@ -8,7 +8,7 @@
  * - Contact starts with a request: the initiator's first message, status
  *   "requested". The recipient accepts or declines; only after acceptance
  *   are contact details shared (contactSharedAt) and both sides free to
- *   write. While "requested", nobody writes more — the request itself is
+ *   write. While "requested", nobody writes more: the request itself is
  *   the message, and piling on before an answer would be pressure.
  * - Declined or closed threads are dead. A declined thread can be
  *   re-requested (it reopens as "requested" with a fresh first message);

@@ -7,14 +7,14 @@ import { candidates, churches, matches } from "@/lib/db";
 const schema = z.object({ matchId: z.string().min(1) });
 
 /**
- * POST /api/matches/dismiss — hide a match. Only the match's own candidate
+ * POST /api/matches/dismiss: hide a match. Only the match's own candidate
  * or church may dismiss it; everyone else gets a 404-shaped refusal.
  */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);
     const body = parseBody(req, schema);
-    // Ownership is checked by scanning the caller's own matches — the
+    // Ownership is checked by scanning the caller's own matches: the
     // composite (candidateId, churchId) key means a bare id lookup is not enough.
     let owned = false;
     if (ctx.user.role === "candidate") {

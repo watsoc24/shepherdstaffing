@@ -24,7 +24,7 @@ const base = z.object({
   ADMIN_EMAILS: z.string().default(""),
   SUPPORT_EMAIL: z.string().default("support@fitforministry.com"),
 
-  // Integrations — required in production, optional in dev/test.
+  // Integrations: required in production, optional in dev/test.
   UPSTASH_REDIS_REST_URL: z.string().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
   ANTHROPIC_API_KEY: z.string().optional(),

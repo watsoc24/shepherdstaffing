@@ -5,7 +5,7 @@ import { respondToThread } from "@/lib/messaging/threads";
 
 const schema = z.object({ threadId: z.string().min(1) });
 
-/** POST /api/threads/decline — the recipient declines a contact request. The thread can be re-requested later. */
+/** POST /api/threads/decline: the recipient declines a contact request. The thread can be re-requested later. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireAuth(req, res);

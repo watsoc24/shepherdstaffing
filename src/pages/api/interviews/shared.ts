@@ -2,7 +2,7 @@ import { api } from "@/lib/api/handler";
 import { requireAuth, requireEntitlement } from "@/lib/auth/guards";
 import { listSharedForChurch } from "@/lib/interview/service";
 
-/** GET /api/interviews/shared — evaluated interviews shared with this church. Scores and evaluations only, never raw answers. */
+/** GET /api/interviews/shared: evaluated interviews shared with this church. Scores and evaluations only, never raw answers. */
 export default api({
   GET: async (req, res) => {
     const ctx = await requireAuth(req, res);

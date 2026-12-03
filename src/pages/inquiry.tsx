@@ -3,7 +3,7 @@ import { Layout } from "@/components/Layout";
 import { Banner } from "@/components/Banner";
 import { apiFetch, type ApiError } from "@/lib/client/apiFetch";
 
-/** M8 public intake: a church asks Fit For Ministry to run the search for them — assisted or full service. */
+/** M8 public intake: a church asks Fit For Ministry to run the search for them: assisted or full service. */
 export default function Inquiry() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -43,12 +43,12 @@ export default function Inquiry() {
         <p className="label">Assisted &amp; full search</p>
         <h1>Let us run the search for you</h1>
         <p className="muted">
-          Some churches want to do it themselves — that&apos;s the membership. Others want us to run it: we
+          Some churches want to do it themselves. That&apos;s the membership. Others want us to run it: we
           scope the role, shortlist candidates, check references, and stay with you until the hire. Tell us
           about the role and we&apos;ll be in touch.
         </p>
         {done ? (
-          <Banner tone="success">Thank you — your inquiry is in. We&apos;ll reach out within one business day.</Banner>
+          <Banner tone="success">Thank you. Your inquiry is in. We&apos;ll reach out within one business day.</Banner>
         ) : (
           <form onSubmit={submit}>
             {error && <Banner tone="error">{error.message}</Banner>}
@@ -67,8 +67,8 @@ export default function Inquiry() {
             <div className="field">
               <label htmlFor="tier">How much help do you want?</label>
               <select id="tier" value={form.tier} onChange={(e) => set("tier", e.target.value)}>
-                <option value="assisted">Assisted — we shortlist, you interview and hire</option>
-                <option value="full">Full search — we run it end to end, including references and background checks</option>
+                <option value="assisted">Assisted: we shortlist, you interview and hire</option>
+                <option value="full">Full search: we run it end to end, including references and background checks</option>
               </select>
             </div>
             <div className="field">
@@ -81,7 +81,7 @@ export default function Inquiry() {
             </div>
             <div className="field">
               <label htmlFor="budget">Budget for the search</label>
-              <input id="budget" value={form.budget} onChange={(e) => set("budget", e.target.value)} placeholder="Optional — a range is fine" />
+              <input id="budget" value={form.budget} onChange={(e) => set("budget", e.target.value)} placeholder="Optional (a range is fine)" />
             </div>
             <div className="field">
               <label htmlFor="churchSize">Church size</label>

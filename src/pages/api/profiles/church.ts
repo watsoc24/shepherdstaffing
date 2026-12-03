@@ -25,8 +25,8 @@ const churchUpdateSchema = z.object({
 });
 
 /**
- * GET /api/profiles/church — the signed-in church's own profile, decrypted.
- * PUT /api/profiles/church — save it. Deal-breakers are encrypted by
+ * GET /api/profiles/church: the signed-in church's own profile, decrypted.
+ * PUT /api/profiles/church: save it. Deal-breakers are encrypted by
  * lib/profiles before they reach the DB; ciphertext is never returned.
  * Profile score is recomputed from completeness on every save.
  */

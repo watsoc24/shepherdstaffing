@@ -12,8 +12,8 @@ const SYSTEM =
   "You are FitCoach, a coaching assistant for church hiring. You help candidates think through ministry roles and help churches think through who they need. Be practical and specific, grounded in what the user tells you. Never invent specific churches, candidates, or jobs. If you do not know something, say so. Keep answers short enough to read on a phone.";
 
 /**
- * GET /api/chat — recent FitCoach history.
- * POST /api/chat — send a message. Trial members get 10 messages total
+ * GET /api/chat: recent FitCoach history.
+ * POST /api/chat: send a message. Trial members get 10 messages total
  * (atomic cap); paid members are unlimited within the 60/hour fair-use
  * rate limit. Both messages and usage are recorded.
  */
@@ -36,7 +36,7 @@ export default api({
     await limit("chat", `user:${ctx.user.id}`);
     if (ent.state === "trial") {
       const ok = await users.incrementTrialChat(ctx.user.id, TRIAL_CHAT_LIMIT);
-      // Lifetime trial cap (10 messages), not a rate limit — a 429's "wait a moment" would be a lie.
+      // Lifetime trial cap (10 messages), not a rate limit; a 429's "wait a moment" would be a lie.
       if (!ok) throw forbidden("You've used your 10 trial messages. Choose a membership to keep chatting.");
     }
     const body = parseBody(req, schema);

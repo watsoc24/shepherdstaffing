@@ -68,7 +68,7 @@ export async function startInterview(userId: string) {
   return { interviewId: created.id, isNew: true };
 }
 
-/** Save draft answers (encrypted at rest). Drafts only — a submitted interview is locked. */
+/** Save draft answers (encrypted at rest). Drafts only: a submitted interview is locked. */
 export async function saveAnswers(userId: string, interviewId: string, answers: Record<string, string>) {
   const { interview } = await ownInterview(userId, interviewId);
   if (interview.status !== "draft") throw forbidden("This interview is already submitted and locked.");
@@ -127,7 +127,7 @@ export async function allowInterviewRetake(adminUserId: string, interviewId: str
   await audit("admin.interview_retake", { actorUserId: adminUserId, targetType: "interview", targetId: interviewId });
 }
 
-/** Evaluated interviews shared with this church. Scores and evaluations only — never raw answers. */
+/** Evaluated interviews shared with this church. Scores and evaluations only: never raw answers. */
 export async function listSharedForChurch(userId: string) {
   const church = await churches.findByUserId(userId);
   if (!church) throw forbidden("Only churches view shared results.");

@@ -4,7 +4,7 @@ import { decryptCandidate } from "../profiles";
 import { audit, listRecent as listAuditRecent } from "../security/audit";
 
 /**
- * M8 Admin — the operations only an admin may do, each one audited.
+ * M8 Admin: the operations only an admin may do, each one audited.
  * Admins are the recruiters here: they verify candidates, extend trials,
  * deactivate accounts, review reports, and read private fields when a
  * decision needs them. Every one of those reads is written to the audit
@@ -72,7 +72,7 @@ export async function resolveReport(adminUserId: string, reportId: string, statu
   await audit("admin.report_resolved", { actorUserId: adminUserId, targetType: "report", targetId: reportId, meta: { status } });
 }
 
-/** Read a candidate's private (decrypted) fields. Audited — this is the one place an admin may see them. */
+/** Read a candidate's private (decrypted) fields. Audited: this is the one place an admin may see them. */
 export async function readCandidatePrivate(adminUserId: string, candidateId: string) {
   const row = await candidates.findById(candidateId);
   if (!row) throw notFound("Candidate not found");
@@ -100,7 +100,7 @@ export async function updateInquiry(
   await audit("admin.inquiry_updated", { actorUserId: adminUserId, targetType: "inquiry", targetId: inquiryId, meta: { status: input.status ?? null } });
 }
 
-/** Turn a won inquiry into an assisted/full engagement — the paid recruiting service. */
+/** Turn a won inquiry into an assisted/full engagement: the paid recruiting service. */
 export async function convertInquiry(adminUserId: string, inquiryId: string) {
   const row = await inquiries.findById(inquiryId);
   if (!row) throw notFound("Inquiry not found");

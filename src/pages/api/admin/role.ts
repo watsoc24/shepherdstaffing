@@ -5,7 +5,7 @@ import { changeUserRole } from "@/lib/admin/service";
 
 const schema = z.object({ userId: z.string().min(1), role: z.enum(["candidate", "church", "admin"]) });
 
-/** POST /api/admin/role — change an account's role. You cannot change your own. Audited. */
+/** POST /api/admin/role: change an account's role. You cannot change your own. Audited. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

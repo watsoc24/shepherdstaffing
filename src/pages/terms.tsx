@@ -3,14 +3,14 @@ import { TERMS_VERSION } from "@/lib/legal";
 
 /**
  * Draft terms (versioned in src/lib/legal.ts). Plain language, for the owner
- * and their attorney to finalize before launch — the brand name and support
+ * and their attorney to finalize before launch: the brand name and support
  * email are placeholders (see src/lib/brand.ts, Decision #5).
  */
 export default function Terms() {
   return (
     <Layout title="Terms of service">
       <div className="container" style={{ padding: "32px 16px 64px", maxWidth: 680 }}>
-        <p className="label">Terms of service — draft {TERMS_VERSION}</p>
+        <p className="label">Terms of service, draft {TERMS_VERSION}</p>
         <h1>Terms of service</h1>
         <p className="muted">Last updated: November 2026. This is a draft. Have it reviewed by an attorney before you rely on it.</p>
 
@@ -38,7 +38,7 @@ export default function Terms() {
 
         <h2>4. Your content</h2>
         <p>
-          You keep ownership of what you write — profiles, answers, messages. By posting it here you let us
+          You keep ownership of what you write: profiles, answers, messages. By posting it here you let us
           show it to the people the service is for (matches, and churches you share an interview evaluation
           with), and to run the service itself. Interview answers are never shown to churches; only the
           evaluation is, and only where you shared it.

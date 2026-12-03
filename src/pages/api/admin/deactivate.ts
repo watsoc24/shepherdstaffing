@@ -5,7 +5,7 @@ import { deactivateUser } from "@/lib/admin/service";
 
 const schema = z.object({ userId: z.string().min(1) });
 
-/** POST /api/admin/deactivate — deactivate an account and revoke its sessions. You cannot deactivate yourself. Audited. */
+/** POST /api/admin/deactivate: deactivate an account and revoke its sessions. You cannot deactivate yourself. Audited. */
 export default api({
   POST: async (req, res) => {
     const ctx = await requireRole(req, res, "admin");

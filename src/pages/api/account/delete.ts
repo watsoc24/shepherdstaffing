@@ -6,7 +6,7 @@ import { requestDeletion } from "@/lib/compliance/account";
 const schema = z.object({ confirm: z.literal("DELETE") });
 
 /**
- * POST /api/account/delete — close your account. Body must say exactly
+ * POST /api/account/delete: close your account. Body must say exactly
  * "DELETE". An active paid subscription must be cancelled first.
  * Soft delete: sessions revoked now, personal data purged within 30 days.
  */

@@ -4,7 +4,7 @@ import { requireAuth } from "@/lib/auth/guards";
 import { refreshForCandidate, refreshForChurch } from "@/lib/matching/refresh";
 
 /**
- * POST /api/matches/refresh — recompute the signed-in user's matches against
+ * POST /api/matches/refresh: recompute the signed-in user's matches against
  * public listings on the other side. Re-scoring is cheap (deterministic);
  * LLM narrative is bounded to the top 5 pairs. Rate-limited per user.
  */

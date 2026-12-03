@@ -5,7 +5,7 @@ import { log } from "../log";
 /**
  * Small key-value interface over Upstash Redis (shared across serverless
  * instances). An in-memory store is used ONLY in test, or in development when
- * Upstash isn't configured — production refuses to start without Upstash.
+ * Upstash isn't configured: production refuses to start without Upstash.
  */
 export interface Kv {
   get<T>(key: string): Promise<T | null>;

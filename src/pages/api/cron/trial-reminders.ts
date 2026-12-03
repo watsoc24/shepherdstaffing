@@ -5,9 +5,9 @@ import { env } from "@/lib/env";
 import { sendEmailSafe } from "@/lib/email/brevo";
 
 /**
- * POST /api/cron/trial-reminders — the ops cron (Vercel Cron, once a day).
+ * POST /api/cron/trial-reminders: the ops cron (Vercel Cron, once a day).
  * Guarded by CRON_SECRET, not by a session: callers send
- * `x-cron-secret`. Same-origin CSRF is off — a cron has no origin.
+ * `x-cron-secret`. Same-origin CSRF is off: a cron has no origin.
  * Sends a reminder 3 days before a trial ends, and expires trials that
  * have run out. Each user is touched once: the reminder flag and the
  * expired status are the idempotency.
@@ -24,8 +24,8 @@ export default api(
         await sendEmailSafe({
           to: u.email,
           subject: "Your Fit For Ministry trial ends in 3 days",
-          text: `Hi ${u.name},\n\nYour Fit For Ministry trial ends on ${u.trialEndDate?.toISOString().slice(0, 10)}. Choose a membership in your dashboard to keep contacting matches and viewing full listings.\n\n— Fit For Ministry`,
-          html: `<p>Hi ${u.name},</p><p>Your Fit For Ministry trial ends on ${u.trialEndDate?.toISOString().slice(0, 10)}. Choose a membership in your dashboard to keep contacting matches and viewing full listings.</p><p>— Fit For Ministry</p>`,
+          text: `Hi ${u.name},\n\nYour Fit For Ministry trial ends on ${u.trialEndDate?.toISOString().slice(0, 10)}. Choose a membership in your dashboard to keep contacting matches and viewing full listings.\n\nFit For Ministry`,
+          html: `<p>Hi ${u.name},</p><p>Your Fit For Ministry trial ends on ${u.trialEndDate?.toISOString().slice(0, 10)}. Choose a membership in your dashboard to keep contacting matches and viewing full listings.</p><p>Fit For Ministry</p>`,
           tag: "trial-reminder",
         });
         await users.markTrialReminderSent(u.id);

@@ -5,7 +5,7 @@ import { getStripe } from "./stripe";
 import { invalidateEntitlements } from "./entitlements";
 
 /**
- * M4 Billing — keeps our subscription rows in step with Stripe. The webhook
+ * M4 Billing: keeps our subscription rows in step with Stripe. The webhook
  * is the only writer: checkout never writes subscription state directly,
  * because a checkout can be abandoned or a payment can fail after the
  * redirect. Every sync re-derives the user's entitlements right away.
@@ -40,7 +40,7 @@ export function statusFromStripe(status: Stripe.Subscription.Status): Subscripti
 export async function syncSubscription(sub: Stripe.Subscription): Promise<void> {
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
   const user = await users.findByStripeCustomerId(customerId);
-  if (!user) return; // Not our customer (e.g. a test-mode stranger) — nothing to sync.
+  if (!user) return; // Not our customer (e.g. a test-mode stranger): nothing to sync.
   const firstItem = sub.items.data[0];
   const currentPeriodEnd = firstItem?.current_period_end ? new Date(firstItem.current_period_end * 1000) : null;
   await subscriptions.upsert({

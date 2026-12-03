@@ -15,7 +15,7 @@ type BillingStatus = {
   subscription: { tier: string; status: string; cancelAtPeriodEnd: boolean; currentPeriodEnd: string | null } | null;
 };
 
-/** M4 Billing — the member's billing page: plan, trial, and the Stripe portal. */
+/** M4 Billing: the member's billing page: plan, trial, and the Stripe portal. */
 export default function Billing() {
   const [status, setStatus] = useState<BillingStatus | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
@@ -59,7 +59,7 @@ export default function Billing() {
           <>
             <p>
               Status: <strong>{status.state}</strong>
-              {status.pastDue ? " — a payment failed, please update your card below." : ""}
+              {status.pastDue ? ". A payment failed, please update your card below." : ""}
             </p>
             {status.state === "trial" && status.trialEndsAt && (
               <p>Trial ends {new Date(status.trialEndsAt).toLocaleDateString()}. Choose a plan before then to keep full access.</p>

@@ -18,7 +18,7 @@ const schema = z.object({
 });
 
 /**
- * POST /api/inquiries — public intake for the assisted/full recruiting
+ * POST /api/inquiries: public intake for the assisted/full recruiting
  * service. Open to anyone; linked to the signed-in user when one exists.
  * Every field is persisted (a first pass once dropped name/email/church).
  */
