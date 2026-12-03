@@ -33,7 +33,7 @@ const base = z.object({
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   STRIPE_PRICE_PLATFORM_MONTHLY: z.string().optional(),
   STRIPE_PRICE_PLATFORM_ANNUAL: z.string().optional(),
-  BREVO_API_KEY: z.string().optional(),
+  RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("no-reply@fitforministry.com"),
   EMAIL_FROM_NAME: z.string().default("Fit For Ministry"),
   BACKGROUND_CHECK_VENDOR: z.string().optional(),
@@ -49,7 +49,7 @@ const PROD_REQUIRED = [
   "STRIPE_WEBHOOK_SECRET",
   "STRIPE_PRICE_PLATFORM_MONTHLY",
   "STRIPE_PRICE_PLATFORM_ANNUAL",
-  "BREVO_API_KEY",
+  "RESEND_API_KEY",
 ] as const;
 
 export type Env = z.infer<typeof base> & { isProd: boolean; adminEmails: string[] };
