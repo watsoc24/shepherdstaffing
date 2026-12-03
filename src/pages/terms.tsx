@@ -71,7 +71,7 @@ export default function Terms() {
         </p>
 
         <p className="muted">
-          Questions: support@fitforministry.com (placeholder — see Decision #5).
+          Questions: hello@fitforministry.com.
         </p>
       </div>
     </Layout>

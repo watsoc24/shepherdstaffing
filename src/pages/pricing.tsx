@@ -62,7 +62,7 @@ export default function Pricing() {
                 <p style={{ fontSize: 28, fontWeight: 700, margin: "0 0 4px" }}>
                   ${plan.priceUsd} <span style={{ fontSize: 15, fontWeight: 400 }}>{plan.cadence}</span>
                 </p>
-                {interval === "annual" && <p className="muted">Two months free versus monthly.</p>}
+                {interval === "annual" && <p className="muted">$299 a year versus $588 paying monthly: a saving of $289, roughly six months free.</p>}
                 <ul>
                   <li>See matches in full</li>
                   <li>Contact matches</li>

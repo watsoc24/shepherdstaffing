@@ -53,7 +53,7 @@ export default function Privacy() {
 
         <h2>Contact</h2>
         <p>
-          Questions about your data: support@fitforministry.com (placeholder — see Decision #5).
+          Questions about your data: hello@fitforministry.com.
         </p>
       </div>
     </Layout>
