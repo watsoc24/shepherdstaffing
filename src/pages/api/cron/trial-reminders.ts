@@ -2,6 +2,7 @@ import { api } from "@/lib/api/handler";
 import { unauthorized } from "@/lib/api/errors";
 import { users } from "@/lib/db";
 import { env } from "@/lib/env";
+import { timingSafeEqual } from "@/lib/security/crypto";
 import { sendEmailSafe } from "@/lib/email/brevo";
 
 /**
@@ -16,7 +17,7 @@ export default api(
   {
     POST: async (req, res) => {
       const secret = req.headers["x-cron-secret"];
-      if (secret !== env().CRON_SECRET) throw unauthorized("Bad cron secret.");
+      if (typeof secret !== "string" || !timingSafeEqual(secret, env().CRON_SECRET)) throw unauthorized("Bad cron secret.");
       const now = new Date();
       const ending = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
       const reminders = await users.trialsEndingBetween(now, ending);
