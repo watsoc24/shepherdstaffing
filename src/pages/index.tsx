@@ -14,7 +14,7 @@ export default function Home() {
               Create a free profile and answer the questions for your church or your next role. We&apos;ll match you by percentage fit — candidates to ministry positions, churches to ministry candidates. The more accurate and detailed your profile, the better your matches.
             </p>
             <p style={{ maxWidth: 560, color: "#d6d3d1" }}>
-              Free profiles can see a match&apos;s ministry type, organization size, and the first word of the role. Direct messaging takes a paid profile.
+              Free profiles can see a match&apos;s score and the full role title, shown under a display code. The written breakdown of why you match comes with a trial or paid profile, and direct messaging takes a paid profile.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
               <Link className="btn btn-primary" href="/signup?role=church">I&apos;m a church</Link>
