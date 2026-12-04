@@ -1,6 +1,7 @@
 import type { GetServerSideProps } from "next";
 import { useRouter } from "next/router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import QRCode from "qrcode";
 import { AuthCard } from "@/components/AuthCard";
 import { Field } from "@/components/Field";
 import { Banner } from "@/components/Banner";
@@ -39,6 +40,7 @@ export default function Mfa({ user }: { user: { mfaEnabled: boolean } }) {
   const router = useRouter();
   const [secret, setSecret] = useState<string | null>(null);
   const [otpauthUri, setOtpauthUri] = useState<string | null>(null);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [backupCodes, setBackupCodes] = useState<string[] | null>(null);
   const [code, setCode] = useState("");
   const [error, setError] = useState<ApiError | null>(null);
@@ -57,6 +59,27 @@ export default function Mfa({ user }: { user: { mfaEnabled: boolean } }) {
       setBusy(false);
     }
   }
+
+  // Render the otpauth URI as a scannable QR image, generated in the browser
+  // from the same value the page already shows as text. It is never sent
+  // anywhere or stored; if generation fails the secret below stays the path.
+  useEffect(() => {
+    if (!otpauthUri) {
+      setQrDataUrl(null);
+      return;
+    }
+    let cancelled = false;
+    QRCode.toDataURL(otpauthUri, { width: 240, margin: 2 })
+      .then((dataUrl) => {
+        if (!cancelled) setQrDataUrl(dataUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [otpauthUri]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -110,7 +133,12 @@ export default function Mfa({ user }: { user: { mfaEnabled: boolean } }) {
       {!user.mfaEnabled && secret && (
         <div style={{ marginBottom: 16 }}>
           <p>Add this account to your authenticator app (for example Google Authenticator, 1Password, or Authy):</p>
-          <p className="muted">Scan the otpauth link as a QR code, or enter the secret manually.</p>
+          <p className="muted">Scan the QR code with your authenticator app, or enter the secret manually.</p>
+          {qrDataUrl && (
+            <p>
+              <img src={qrDataUrl} alt="QR code for setting up two-factor authentication" width={240} height={240} />
+            </p>
+          )}
           <p style={{ fontFamily: "monospace", wordBreak: "break-all" }}>{secret}</p>
           <p style={{ fontFamily: "monospace", wordBreak: "break-all" }} className="muted">{otpauthUri}</p>
         </div>
