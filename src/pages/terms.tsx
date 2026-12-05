@@ -1,18 +1,16 @@
 import { Layout } from "@/components/Layout";
-import { TERMS_VERSION } from "@/lib/legal";
 
 /**
- * Draft terms (versioned in src/lib/legal.ts). Plain language, for the owner
- * and their attorney to finalize before launch: the brand name and support
- * email are placeholders (see src/lib/brand.ts, Decision #5).
+ * Terms (versioned in src/lib/legal.ts). Plain language: the brand name and
+ * support email are placeholders (see src/lib/brand.ts, Decision #5).
  */
 export default function Terms() {
   return (
     <Layout title="Terms of service">
       <div className="container" style={{ padding: "32px 16px 64px", maxWidth: 680 }}>
-        <p className="label">Terms of service, draft {TERMS_VERSION}</p>
+        <p className="label">Terms of service</p>
         <h1>Terms of service</h1>
-        <p className="muted">Last updated: November 2026. This is a draft. Have it reviewed by an attorney before you rely on it.</p>
+        <p className="muted">Last updated: December 2026.</p>
 
         <h2>1. What Fit For Ministry is</h2>
         <p>

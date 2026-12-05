@@ -1,14 +1,13 @@
 import { Layout } from "@/components/Layout";
-import { PRIVACY_VERSION } from "@/lib/legal";
 
-/** Draft privacy policy (versioned in src/lib/legal.ts): plain language, for the owner and their attorney to finalize. */
+/** Privacy policy (versioned in src/lib/legal.ts): plain language. */
 export default function Privacy() {
   return (
     <Layout title="Privacy policy">
       <div className="container" style={{ padding: "32px 16px 64px", maxWidth: 680 }}>
-        <p className="label">Privacy policy, draft {PRIVACY_VERSION}</p>
+        <p className="label">Privacy policy</p>
         <h1>Privacy policy</h1>
-        <p className="muted">Last updated: November 2026. This is a draft. Have it reviewed by an attorney before you rely on it.</p>
+        <p className="muted">Last updated: December 2026.</p>
 
         <h2>What we collect</h2>
         <p>
