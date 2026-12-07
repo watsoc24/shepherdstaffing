@@ -44,7 +44,7 @@ export default function Pricing() {
         <h1>One membership. Every match.</h1>
         <p style={{ maxWidth: 560 }}>
           Every account starts with a 7-day free trial when you verify your email. A membership is what lets you
-          see matches in full and get in touch, and PreQual screening stays free either way.
+          see matches in full and get in touch, and PreQual screening stays free either way. On a free profile, you see the match score and the full role title for each match, shown under a display code. The written breakdown comes with the trial or a paid membership.
         </p>
         {router.query.cancelled && <Banner tone="info">Checkout was cancelled. Nothing was charged. Your trial keeps running.</Banner>}
         {isPaid && (
@@ -62,7 +62,7 @@ export default function Pricing() {
                 <p style={{ fontSize: 28, fontWeight: 700, margin: "0 0 4px" }}>
                   ${plan.priceUsd} <span style={{ fontSize: 15, fontWeight: 400 }}>{plan.cadence}</span>
                 </p>
-                {interval === "annual" && <p className="muted">$299 a year versus $588 paying monthly: a saving of $289, roughly six months free.</p>}
+                {interval === "annual" && <p className="muted">$299 a year versus $588 paying monthly: a saving of $289, about six months' worth.</p>}
                 <ul>
                   <li>See matches in full</li>
                   <li>Contact matches</li>
