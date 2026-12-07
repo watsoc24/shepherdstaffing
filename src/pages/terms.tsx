@@ -44,8 +44,8 @@ export default function Terms() {
 
         <h2>5. What we do not promise</h2>
         <p>
-          We do not promise a hire, a placement, or a particular outcome. Scores, rankings, and AI-written
-          notes are aids to judgement, not judgements. Churches and candidates make their own hiring decisions,
+          We do not promise a hire, a placement, or a particular outcome. Scores, rankings, and notes the
+          service prepares are aids to judgement, not judgements. Churches and candidates make their own hiring decisions,
           including reference and background checks where those apply.
         </p>
 
