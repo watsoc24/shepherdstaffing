@@ -20,32 +20,32 @@
     "ci": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@upstash/ratelimit": "^2.2.0",
+    "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.0",
     "bcryptjs": "^3.0.3",
-    "jose": "^6.2.15",
-    "next": "^16.4.4",
+    "jose": "^6.2.19",
+    "next": "^16.5.0",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "stripe": "^23.1.0",
+    "stripe": "^23.2.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "node-mocks-http": "^1.18.1",
     "prisma": "^7.10.1",
     "typescript": "5.9",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "effect": "3.22.1"
